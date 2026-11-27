@@ -5,20 +5,17 @@
 [![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-green.svg?logo=opencv&logoColor=white)](https://opencv.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-An end-to-end computer vision and deep learning pipeline for real-time sign language recognition from live webcam feeds, designed to bridge communication barriers for the deaf and hard-of-hearing communities.
+An end-to-end computer vision and machine learning pipeline for real-time sign language recognition from a live webcam feed.
 
 ---
 
 ## 📌 Project Overview
 
-This project implements a complete machine learning system that captures real-time video frames from a camera, extracts hand gestures through spatial filtering and normalization, and classifies gestures into corresponding letters and words using a custom deep Convolutional Neural Network (CNN).
-
-### Key Highlights
 - **Real-Time Video Stream Processing**: Low-latency frame capture and region-of-interest (ROI) segmentation using OpenCV.
 - **Deep Convolutional Neural Network**: Multi-stage feature extraction with Batch Normalization and Dropout layers to prevent overfitting.
-- **Robust Image Normalization**: Greyscale conversion, Gaussian noise filtering, and min-max pixel scaling.
-- **Multi-Class Gesture Recognition**: Classifies alphabet signs (A–Z) and high-frequency conversational phrases (Hello, Yes, No, Thank You).
-- **Text-to-Speech Integration**: Optional vocal synthesizer translating recognized gestures into audible speech.
+- **Image Normalization**: Greyscale conversion, Gaussian noise filtering, and min-max pixel scaling.
+- **Multi-Class Gesture Recognition**: Classifies alphabet signs (A–Z) and conversational phrases (Hello, Yes, No, Thank You).
+- **Text-to-Speech Output**: Optional vocal synthesizer translating recognized gestures into audible speech.
 
 ---
 
@@ -57,7 +54,7 @@ sign-language-detection-system/
 │   ├── gesture_classes.json    # Gesture class mappings
 │   └── best_sign_model.keras   # Saved model weights
 ├── notebooks/
-│   └── Sign_Language_Pipeline.ipynb # Complete Jupyter research notebook
+│   └── Sign_Language_Pipeline.ipynb # Jupyter research notebook
 ├── src/
 │   ├── cnn_model.py            # Deep CNN architecture
 │   ├── data_collector.py       # Custom gesture data gathering utility
@@ -80,34 +77,21 @@ git clone https://github.com/Nileshdsahu2362/sign-language-detection-system.git
 cd sign-language-detection-system
 ```
 
-### 2. Set Up Virtual Environment
+### 2. Set Up Virtual Environment & Dependencies
 ```bash
 python -m venv venv
 # Windows:
 venv\Scripts\activate
 # Linux/macOS:
 source venv/bin/activate
-```
 
-### 3. Install Dependencies
-```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run Real-Time Detection
+### 3. Run Real-Time Detection
 ```bash
 python src/realtime_detector.py
 ```
 - Place your hand inside the green bounding region on camera.
 - Press **`s`** to pronounce the detected gesture out loud.
 - Press **`q`** to exit the camera feed.
-
----
-
-## 👨‍💻 Author
-
-**Nilesh Sahu**  
-*B.Tech in Artificial Intelligence & Data Science (2026)*  
-- **GitHub**: [@Nileshdsahu2362](https://github.com/Nileshdsahu2362)  
-- **LinkedIn**: [Nilesh Sahu](https://www.linkedin.com/in/nilesh-sahu-73b347251/)  
-- **Email**: nileshsahu820939@gmail.com
